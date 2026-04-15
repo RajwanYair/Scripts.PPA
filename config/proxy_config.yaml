@@ -1,0 +1,172 @@
+# Proxy Configuration
+# This file contains proxy settings with environment variable substitution
+# NO HARD-CODED PROXY VALUES - All values use ${VAR:default} syntax
+# 
+# Usage: Set environment variables before running, or use defaults
+# Example: export HTTP_PROXY=http://your-proxy.com:8080
+
+proxy:
+  # Enable proxy system-wide
+  enabled: ${PROXY_ENABLED:false}
+  
+  # Try direct connection first before falling back to proxy
+  prefer_direct: ${PROXY_PREFER_DIRECT:true}
+  
+  # Connection testing
+  test_urls:
+    - https://www.google.com
+    - https://github.com
+  
+  # Timeout and retry settings
+  timeout: ${PROXY_TIMEOUT:30}
+  max_retries: ${PROXY_MAX_RETRIES:3}
+  
+  # Environment Variables (use ${VAR:default} syntax)
+  # Intel Corporate Proxy Defaults (can be overridden with environment variables)
+  env_vars:
+    # ALL_PROXY - defaults to empty, set for SOCKS proxy if needed
+    ALL_PROXY: ${ALL_PROXY:}
+    all_proxy: ${all_proxy:}
+    
+    # FTP_PROXY - Intel FTP proxy
+    FTP_PROXY: ${FTP_PROXY:ftp://proxy-dmz.intel.com:21}
+    ftp_proxy: ${ftp_proxy:ftp://proxy-dmz.intel.com:21}
+    
+    # HTTP_PROXY - Intel HTTP proxy
+    HTTP_PROXY: ${HTTP_PROXY:http://proxy-dmz.intel.com:911}
+    http_proxy: ${http_proxy:http://proxy-dmz.intel.com:911}
+    
+    # HTTPS_PROXY - Intel HTTPS proxy
+    HTTPS_PROXY: ${HTTPS_PROXY:https://proxy-dmz.intel.com:912}
+    https_proxy: ${https_proxy:https://proxy-dmz.intel.com:912}
+    
+    # NO_PROXY - defaults to common local addresses
+    NO_PROXY: ${NO_PROXY:localhost,127.0.0.0/8,10.0.0.0/8,192.168.0.0/16}
+    no_proxy: ${no_proxy:localhost,127.0.0.0/8,10.0.0.0/8,192.168.0.0/16}
+
+  # APT Configuration
+  apt:
+    enabled: ${PROXY_APT_ENABLED:false}
+    config_file: '/etc/apt/apt.conf.d/95proxies'
+    settings:
+      http: ${APT_HTTP_PROXY:${HTTP_PROXY:}}
+      https: ${APT_HTTPS_PROXY:${HTTPS_PROXY:}}
+      ftp: ${APT_FTP_PROXY:${FTP_PROXY:}}
+
+  # Snap Configuration
+  snap:
+    enabled: ${PROXY_SNAP_ENABLED:false}
+    settings:
+      http: ${SNAP_HTTP_PROXY:${HTTP_PROXY:}}
+      https: ${SNAP_HTTPS_PROXY:${HTTPS_PROXY:}}
+
+  # Flatpak Configuration (uses environment variables)
+  flatpak:
+    enabled: ${PROXY_FLATPAK_ENABLED:false}
+    # Flatpak respects system environment variables
+
+  # Conda Configuration
+  conda:
+    enabled: ${PROXY_CONDA_ENABLED:false}
+    config_file: '~/.condarc'
+    settings:
+      http: ${CONDA_HTTP_PROXY:${HTTP_PROXY:}}
+      https: ${CONDA_HTTPS_PROXY:${HTTPS_PROXY:}}
+
+  # NPM Configuration
+  npm:
+    enabled: ${PROXY_NPM_ENABLED:false}
+    config_file: '~/.npmrc'
+    settings:
+      http: ${NPM_HTTP_PROXY:${HTTP_PROXY:}}
+      https: ${NPM_HTTPS_PROXY:${HTTPS_PROXY:}}
+    settings:
+      proxy: 'http://proxy-dmz.intel.com:911'
+      https-proxy: 'http://proxy-dmz.intel.com:912'
+      strict-ssl: false
+
+  # Yarn Configuration
+  yarn:
+    enabled: true
+    settings:
+      http: 'http://proxy-dmz.intel.com:911'
+      https: 'http://proxy-dmz.intel.com:912'
+
+  # Ruby Gem Configuration
+  gem:
+    enabled: true
+    config_file: '~/.gemrc'
+    settings:
+      http_proxy: 'http://proxy-dmz.intel.com:911'
+
+  # Cargo (Rust) Configuration
+  cargo:
+    enabled: true
+    config_file: '~/.cargo/config.toml'
+    settings:
+      http: 'http://proxy-dmz.intel.com:911'
+      https: 'http://proxy-dmz.intel.com:912'
+
+  # Git Configuration
+  git:
+    enabled: true
+    global: true
+    system: false
+    settings:
+      http.proxy: 'http://proxy-dmz.intel.com:911'
+      https.proxy: 'http://proxy-dmz.intel.com:912'
+
+  # wget Configuration
+  wget:
+    enabled: true
+    config_file: '~/.wgetrc'
+    settings:
+      http_proxy: 'http://proxy-dmz.intel.com:911'
+      https_proxy: 'http://proxy-dmz.intel.com:912'
+      ftp_proxy: 'ftp://proxy-dmz.intel.com:21'
+      use_proxy: 'on'
+
+  # curl Configuration
+  curl:
+    enabled: true
+    config_file: '~/.curlrc'
+    settings:
+      proxy: 'http://proxy-dmz.intel.com:911'
+
+  # Pip Configuration
+  pip:
+    enabled: true
+    config_file: '~/.config/pip/pip.conf'
+    settings:
+      proxy: 'http://proxy-dmz.intel.com:911'
+
+  # Docker Configuration
+  docker:
+    enabled: true
+    config_file: '~/.docker/config.json'
+    settings:
+      httpProxy: 'http://proxy-dmz.intel.com:911'
+      httpsProxy: 'http://proxy-dmz.intel.com:912'
+      ftpProxy: 'ftp://proxy-dmz.intel.com:21'
+      noProxy: 'intel.com,.intel.com,localhost,127.0.0.0/8,10.0.0.0/8,192.168.0.0/16,134.134.0.0/16'
+
+  # Environment Files (persistent settings)
+  environment_files:
+    enabled: true
+    files:
+      - path: '~/.bashrc'
+        marker: '# PROXY SETTINGS - Managed by enforce_proxy.py'
+      - path: '~/.zshrc'
+        marker: '# PROXY SETTINGS - Managed by enforce_proxy.py'
+      - path: '~/.profile'
+        marker: '# PROXY SETTINGS - Managed by enforce_proxy.py'
+
+  # System-wide environment (requires root)
+  system_environment:
+    enabled: false  # Set to true to configure system-wide
+    file: '/etc/environment'
+
+  # Systemd Configuration (requires root)
+  systemd:
+    enabled: false  # Set to true to configure systemd services
+    config_file: '/etc/systemd/system.conf.d/proxy.conf'

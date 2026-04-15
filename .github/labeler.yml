@@ -1,0 +1,69 @@
+# Labeler configuration for automatic PR labeling based on file changes
+
+# Documentation
+documentation:
+  - '**/*.md'
+  - 'docs/**/*'
+  - '.github/**/*.md'
+
+# Source code
+core:
+  - 'src/core/**/*'
+
+cli:
+  - 'src/cli/**/*'
+
+integrations:
+  - 'src/integrations/**/*'
+
+utils:
+  - 'src/utils/**/*'
+
+# Tests
+tests:
+  - 'tests/**/*'
+  - 'test_*.py'
+  - '**/test_*.py'
+
+# Configuration
+configuration:
+  - 'config/**/*'
+  - '*.yaml'
+  - '*.yml'
+  - 'pyproject.toml'
+  - 'setup.py'
+  - 'setup.cfg'
+
+# Dependencies
+dependencies:
+  - 'requirements.txt'
+  - 'apt_packages.txt'
+  - 'pyproject.toml'
+
+# CI/CD
+ci-cd:
+  - '.github/workflows/**/*'
+  - '.github/**/*.yml'
+
+# Scripts
+scripts:
+  - 'scripts/**/*'
+  - '*.sh'
+  - '*.bash'
+
+# Package managers
+apt:
+  - 'src/integrations/apt*.py'
+  - 'src/core/apt*.py'
+
+snap:
+  - 'src/integrations/snap*.py'
+  - 'src/core/snap*.py'
+
+flatpak:
+  - 'src/integrations/flatpak*.py'
+  - 'src/core/flatpak*.py'
+
+# Deployment
+deployment:
+  - 'deployment/**/*'

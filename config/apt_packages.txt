@@ -1,0 +1,117 @@
+# APT Package Equivalents for requirements.txt
+# Generated for Ubuntu/Debian-based systems
+# Use: sudo apt install $(cat apt_packages.txt | grep -v '^#' | grep -v '^$')
+
+# Core System Utilities
+python3
+python3-pip
+python3-dev
+python3-venv
+build-essential
+
+# Core Dependencies (APT equivalents)
+python3-psutil        # psutil>=5.9.0 - System information
+python3-distro        # distro>=1.8.0 - Linux distribution detection
+python3-requests      # requests>=2.28.0 - HTTP requests
+python3-urllib3       # urllib3>=1.26.0 - HTTP client library
+python3-yaml          # pyyaml>=6.0 - YAML parsing
+python3-pathlib2      # pathlib2>=2.3.7 - Enhanced path handling (Python < 3.4)
+
+# CLI and UI Dependencies
+python3-colorama      # colorama>=0.4.6 - Colored terminal output
+python3-rich          # rich>=13.0.0 - Rich text formatting
+python3-tabulate      # tabulate>=0.9.0 - Table formatting
+python3-tqdm          # tqdm>=4.64.0 - Progress bars
+
+# Configuration and Data Management
+python3-jsonschema    # jsonschema>=4.17.0 - JSON schema validation
+python3-marshmallow   # marshmallow>=3.19.0 - Object serialization
+python3-toml          # toml>=0.10.2 - TOML parsing
+python3-configparser  # configparser>=5.3.0 - Configuration parsing (Python >= 3.2 built-in)
+
+# Network and Security
+python3-certifi       # certifi>=2022.12.7 - Certificate bundle
+python3-idna          # idna>=3.4 - Internationalized domain names
+python3-cryptography  # cryptography>=38.0.0 - Cryptographic functions
+python3-keyring       # keyring>=23.13.0 - Secure credential storage
+
+# Logging and Monitoring
+python3-structlog     # structlog>=22.3.0 - Structured logging
+python3-loguru        # loguru>=0.6.0 - Enhanced logging
+
+# Performance and Optimization
+python3-cachetools    # cachetools>=5.2.0 - Caching utilities
+# lru-dict - Not available in APT, use pip fallback
+# concurrent-futures - Built-in for Python >= 3.2
+
+# Linux Platform-specific
+python3-apt           # python-apt - APT package manager interface
+
+# Utilities
+python3-six           # six>=1.16.0 - Python 2/3 compatibility
+python3-packaging     # packaging>=22.0 - Version parsing
+python3-dateutil      # python-dateutil>=2.8.2 - Date/time utilities
+python3-tz            # pytz>=2022.7 - Timezone definitions
+
+# Development Dependencies (Optional)
+python3-pytest        # pytest>=7.2.0 - Testing framework
+python3-pytest-cov    # pytest-cov>=4.0.0 - Test coverage
+python3-black         # black>=22.12.0 - Code formatting (may not be in all repos)
+python3-flake8        # flake8>=6.0.0 - Code linting
+python3-mypy          # mypy>=1.0.0 - Static type checking
+
+# Enterprise Features (Optional)
+python3-flask         # flask>=2.2.0 - Web framework
+python3-sqlalchemy    # sqlalchemy>=1.4.0 - Database ORM
+python3-redis         # redis>=4.5.0 - Redis client
+
+# Package Building
+python3-setuptools    # setuptools>=65.0.0 - Package building
+python3-wheel         # wheel>=0.38.0 - Wheel package format
+
+# Documentation
+python3-sphinx        # sphinx>=5.3.0 - Documentation generation
+python3-myst-parser   # myst-parser>=0.18.0 - Markdown parser
+
+# Additional System Dependencies
+git                   # Version control
+curl                  # Data transfer
+wget                  # File downloading
+ca-certificates       # SSL certificates
+software-properties-common  # PPA management
+apt-transport-https   # HTTPS transport for APT
+gnupg                 # GPG key management
+lsb-release           # Linux Standard Base information
+
+# Package Managers Support
+snapd                 # Snap package manager
+flatpak               # Flatpak package manager
+cargo                 # Rust package manager
+npm                   # Node.js package manager
+ruby-full             # Ruby and gem package manager
+
+# Multimedia and Graphics
+ffmpeg                # Media processing
+vlc                   # Media player
+gstreamer1.0-plugins-good  # GStreamer plugins
+gstreamer1.0-plugins-bad
+gstreamer1.0-plugins-ugly
+libavcodec-extra      # Additional codecs
+
+# GUI Dependencies (for tkinter)
+python3-tk            # Tkinter GUI toolkit
+python3-pil           # Python Imaging Library
+python3-pil.imagetk   # PIL ImageTk module
+
+# Hardware Detection
+lshw                  # Hardware lister
+pciutils              # PCI utilities (lspci)
+usbutils              # USB utilities (lsusb)
+inxi                  # System information tool
+
+# NOTES:
+# 1. Some packages may not be available in all Ubuntu/Debian versions
+# 2. Packages without APT equivalents will fall back to pip
+# 3. Run "sudo apt update" before installing
+# 4. Some packages like 'python3-loguru' may not be in standard repos
+#    and will require pip fallback with --break-system-packages flag

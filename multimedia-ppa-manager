@@ -1,0 +1,195 @@
+#!/usr/bin/env python3
+"""
+Multimedia PPA Manager - Main CLI Entry Point
+Simplified command-line interface for all functionality
+"""
+
+import sys
+import argparse
+from pathlib import Path
+
+# Add src to path
+sys.path.insert(0, str(Path(__file__).parent / 'src'))
+
+from utils.proxy_manager import ProxyManager
+from utils.package_manager_health import PackageManagerHealthCheck
+from utils.config_manager import ConfigurationManager
+
+VERSION = "7.0.0"
+
+
+def cmd_proxy_status():
+    """Show proxy configuration status"""
+    pm = ProxyManager()
+    status = pm.proxy_status()
+    
+    print("\nProxy Configuration Status:")
+    print("=" * 50)
+    for manager, enabled in status.items():
+        state = "[ENABLED]" if enabled else "[DISABLED]"
+        print(f"{manager:20s} : {state}")
+    return 0
+
+
+def cmd_proxy_enable():
+    """Enable proxy configuration (requires sudo)"""
+    pm = ProxyManager()
+    try:
+        pm.proxy_enable()
+        print("✓ Proxies enabled for all package managers")
+        return 0
+    except PermissionError:
+        print("✗ Error: This command requires sudo privileges")
+        print("  Run: sudo python3 multimedia-ppa-manager proxy-enable")
+        return 1
+
+
+def cmd_proxy_disable():
+    """Disable proxy configuration (requires sudo)"""
+    pm = ProxyManager()
+    try:
+        pm.proxy_disable()
+        print("✓ Proxies disabled for all package managers")
+        return 0
+    except PermissionError:
+        print("✗ Error: This command requires sudo privileges")
+        print("  Run: sudo python3 multimedia-ppa-manager proxy-disable")
+        return 1
+
+
+def cmd_health_check():
+    """Run package manager health check"""
+    pm = PackageManagerHealthCheck()
+    
+    print("\nPackage Manager Health Check:")
+    print("=" * 50)
+    
+    # Show available managers
+    print("\nAvailable Managers:")
+    for mgr, available in pm.available_managers.items():
+        status = "✓ AVAILABLE" if available else "✗ NOT AVAILABLE"
+        print(f"  {mgr:15s} : {status}")
+    
+    # Run health check
+    print("\nRunning Health Diagnostics...")
+    try:
+        overall_health = pm.run_full_health_check()
+        
+        if overall_health:
+            print("\n✓ All available package managers are healthy!")
+        else:
+            print("\n⚠ Some package managers have issues (see warnings above)")
+        
+        return 0 if overall_health else 1
+    except Exception as e:
+        print(f"\n✗ Health check failed: {e}")
+        return 1
+
+
+def cmd_config_show():
+    """Show current configuration"""
+    cm = ConfigurationManager()
+    
+    print("\nConfiguration Summary:")
+    print("=" * 50)
+    summary = cm.get_summary()
+    print(f"Application: {cm.get('application.name', 'Unknown')}")
+    print(f"Version: {cm.get('application.version', 'Unknown')}")
+    print(f"Environment: {cm.get('application.environment', 'Unknown')}")
+    print(f"\nLoaded Files:")
+    for f in summary.get('loaded_files', []):
+        print(f"  - {f}")
+    
+    return 0
+
+
+def cmd_status():
+    """Show complete system status"""
+    print(f"\nMultimedia PPA Manager v{VERSION}")
+    print("=" * 50)
+    
+    # Proxy status
+    print("\n[1] Proxy Configuration:")
+    pm = ProxyManager()
+    status = pm.proxy_status()
+    enabled_count = sum(1 for v in status.values() if v)
+    print(f"  Enabled: {enabled_count}/{len(status)} managers")
+    
+    # Package managers
+    print("\n[2] Package Managers:")
+    pmh = PackageManagerHealthCheck()
+    available = sum(1 for v in pmh.available_managers.values() if v)
+    print(f"  Available: {available}/{len(pmh.available_managers)} managers")
+    
+    # Configuration
+    print("\n[3] Configuration:")
+    cm = ConfigurationManager()
+    print(f"  Environment: {cm.get('application.environment', 'development')}")
+    print(f"  Files loaded: {len(cm.loaded_files)}")
+    
+    print("\nUse --help to see all available commands")
+    return 0
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description='Multimedia PPA Manager - Package and Proxy Management',
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""
+Examples:
+  # Show complete system status
+  python3 multimedia-ppa-manager status
+  
+  # Show proxy configuration
+  python3 multimedia-ppa-manager proxy-status
+  
+  # Enable proxies (requires sudo)
+  sudo python3 multimedia-ppa-manager proxy-enable
+  
+  # Check package manager health
+  python3 multimedia-ppa-manager health-check
+  
+  # Show configuration
+  python3 multimedia-ppa-manager config-show
+        """
+    )
+    
+    parser.add_argument('--version', action='version', version=f'%(prog)s {VERSION}')
+    
+    subparsers = parser.add_subparsers(dest='command', help='Command to execute')
+    
+    # Status command
+    subparsers.add_parser('status', help='Show complete system status')
+    
+    # Proxy commands
+    subparsers.add_parser('proxy-status', help='Show proxy configuration status')
+    subparsers.add_parser('proxy-enable', help='Enable proxy configuration (requires sudo)')
+    subparsers.add_parser('proxy-disable', help='Disable proxy configuration (requires sudo)')
+    
+    # Health check
+    subparsers.add_parser('health-check', help='Run package manager health check')
+    
+    # Config
+    subparsers.add_parser('config-show', help='Show current configuration')
+    
+    args = parser.parse_args()
+    
+    # Command routing
+    commands = {
+        'status': cmd_status,
+        'proxy-status': cmd_proxy_status,
+        'proxy-enable': cmd_proxy_enable,
+        'proxy-disable': cmd_proxy_disable,
+        'health-check': cmd_health_check,
+        'config-show': cmd_config_show,
+    }
+    
+    if args.command in commands:
+        return commands[args.command]()
+    else:
+        parser.print_help()
+        return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

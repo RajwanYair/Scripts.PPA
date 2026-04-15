@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 📚 Documentation
+    url: https://github.com/YOUR_USERNAME/multimedia-ppa-manager/blob/main/README.md
+    about: Read the full documentation and installation guide
+  - name: 💬 Discussions
+    url: https://github.com/YOUR_USERNAME/multimedia-ppa-manager/discussions
+    about: Ask questions and discuss ideas with the community
+  - name: 🐛 Security Issue
+    url: https://github.com/YOUR_USERNAME/multimedia-ppa-manager/security
+    about: Report security vulnerabilities privately

@@ -1,0 +1,34 @@
+{
+  "version": "6.0",
+  "supported_os": [
+    "ubuntu-20.04",
+    "ubuntu-22.04",
+    "ubuntu-24.04",
+    "ubuntu-25.04"
+  ],
+  "required_permissions": [
+    "sudo"
+  ],
+  "network_requirements": {
+    "internet_access": true,
+    "proxy_support": true,
+    "corporate_network": true
+  },
+  "hardware_detection": true,
+  "parallel_execution": true,
+  "max_workers": 4,
+  "package_managers": {
+    "apt": {
+      "required": true,
+      "priority": 1
+    },
+    "snap": {
+      "required": false,
+      "priority": 2
+    },
+    "flatpak": {
+      "required": false,
+      "priority": 3
+    }
+  }
+}

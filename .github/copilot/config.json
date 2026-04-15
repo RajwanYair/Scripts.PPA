@@ -1,0 +1,169 @@
+{
+  "version": "1.0.0",
+  "project": "multimedia-ppa-manager",
+  "copilot": {
+    "enabled": true,
+    "version": "latest",
+    "features": {
+      "chat_modes": true,
+      "inline_suggestions": true,
+      "test_generation": true,
+      "documentation_generation": true
+    }
+  },
+  "modes": {
+    "install-mode": {
+      "enabled": true,
+      "aliases": ["pkg-mode", "install", "package"],
+      "priority": "high",
+      "context_files": [
+        "src/core/*_manager.py",
+        "src/core/package_manager_bootstrap.py",
+        "*_packages.txt",
+        "docs/BOOTSTRAP_SYSTEM.md"
+      ],
+      "description": "Package installation and management expert"
+    },
+    "test-mode": {
+      "enabled": true,
+      "aliases": ["testing", "pytest", "coverage"],
+      "priority": "high",
+      "context_files": [
+        "tests/**/*.py",
+        "tests/conftest.py",
+        "pytest.ini",
+        ".github/workflows/ci.yml"
+      ],
+      "description": "Testing specialist and coverage expert"
+    },
+    "fix-mode": {
+      "enabled": true,
+      "aliases": ["debug", "troubleshoot"],
+      "priority": "high",
+      "context_files": [
+        "src/**/*.py",
+        "tests/**/*.py",
+        "docs/AUTO_ROOT_DETECTION.md",
+        "docs/PROXY_ENFORCEMENT_GUIDE.md"
+      ],
+      "description": "Debugging and error resolution specialist"
+    },
+    "docs-mode": {
+      "enabled": true,
+      "aliases": ["documentation", "doc"],
+      "priority": "medium",
+      "context_files": [
+        "docs/**/*.md",
+        "README.md",
+        "FULL_INSTALLATION_GUIDE.md",
+        ".github/CONTRIBUTING.md"
+      ],
+      "description": "Documentation and example creation expert"
+    },
+    "security-mode": {
+      "enabled": true,
+      "aliases": ["security", "audit", "sec"],
+      "priority": "critical",
+      "context_files": [
+        "src/**/*.py",
+        ".github/SECURITY.md",
+        "docs/PROXY_ENVIRONMENT_VARIABLES.md"
+      ],
+      "description": "Security audit and compliance specialist"
+    },
+    "perf-mode": {
+      "enabled": true,
+      "aliases": ["performance", "optimize", "speed"],
+      "priority": "medium",
+      "context_files": [
+        "src/core/**/*.py",
+        "tests/test_optimized.py"
+      ],
+      "description": "Performance optimization expert"
+    },
+    "deploy-mode": {
+      "enabled": true,
+      "aliases": ["deployment", "release", "dist"],
+      "priority": "medium",
+      "context_files": [
+        "setup.py",
+        "pyproject.toml",
+        ".github/workflows/release.yml",
+        "deployment/**/*"
+      ],
+      "description": "Deployment and distribution specialist"
+    },
+    "refactor-mode": {
+      "enabled": true,
+      "aliases": ["refactoring", "architecture"],
+      "priority": "medium",
+      "context_files": [
+        "src/**/*.py",
+        "docs/PROJECT_COMPLIANCE_REPORT.md"
+      ],
+      "description": "Code refactoring and architecture expert"
+    }
+  },
+  "code_standards": {
+    "language": "python",
+    "version": "3.8+",
+    "style_guide": "PEP 8",
+    "line_length": 100,
+    "docstring_format": "Google",
+    "type_hints": "required",
+    "package_manager_priority": ["apt", "snap", "flatpak", "pip"],
+    "security": {
+      "no_hard_coded_secrets": true,
+      "parameterized_commands": true,
+      "input_validation": "required",
+      "least_privilege": true
+    }
+  },
+  "testing": {
+    "framework": "pytest",
+    "coverage_target": 90,
+    "mock_external_calls": true,
+    "fixtures": "tests/conftest.py"
+  },
+  "documentation": {
+    "format": "markdown",
+    "api_docs": "Google-style docstrings",
+    "examples": "required",
+    "changelog": "CHANGELOG.md"
+  },
+  "project_structure": {
+    "src": "src/",
+    "tests": "tests/",
+    "docs": "docs/",
+    "config": "config/",
+    "entry_point": "multimedia-ppa-manager"
+  },
+  "integration": {
+    "ci_cd": ".github/workflows/",
+    "git_workflow": "feature-branch",
+    "commit_format": "conventional-commits"
+  },
+  "context_rules": {
+    "always_include": [
+      ".github/copilot-instructions.md",
+      "README.md"
+    ],
+    "mode_specific_context": true,
+    "auto_detect_related_files": true,
+    "max_context_files": 20
+  },
+  "response_preferences": {
+    "code_examples": "always",
+    "explanations": "detailed",
+    "alternatives": "when_applicable",
+    "warnings": "for_security_and_breaking_changes",
+    "best_practices": "highlight"
+  },
+  "auto_behaviors": {
+    "suggest_tests_for_new_code": true,
+    "suggest_documentation_updates": true,
+    "check_security_patterns": true,
+    "validate_code_style": true,
+    "recommend_refactoring": "when_appropriate"
+  }
+}

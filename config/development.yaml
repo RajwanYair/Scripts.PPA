@@ -1,0 +1,21 @@
+application:
+  environment: "development"
+  
+logging:
+  level: "DEBUG"
+  console_output: true
+  
+performance:
+  max_workers: 2
+  timeout: 10
+  
+security:
+  audit_enabled: false
+  secure_mode: false
+  
+gui:
+  web:
+    debug: true
+    
+features:
+  hardware_filtering: false  # Easier testing

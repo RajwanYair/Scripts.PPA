@@ -1,0 +1,34 @@
+# PR Labeler configuration based on branch names
+
+feature:
+  - 'feature/*'
+  - 'feat/*'
+
+bugfix:
+  - 'fix/*'
+  - 'bugfix/*'
+  - 'hotfix/*'
+
+documentation:
+  - 'docs/*'
+  - 'doc/*'
+
+refactor:
+  - 'refactor/*'
+
+performance:
+  - 'perf/*'
+  - 'performance/*'
+
+test:
+  - 'test/*'
+
+chore:
+  - 'chore/*'
+
+security:
+  - 'security/*'
+  - 'sec/*'
+
+release:
+  - 'release/*'
